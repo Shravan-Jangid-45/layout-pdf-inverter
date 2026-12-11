@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://shravan-jangid-45.github.io/layout-pdf-inverter/sitemap.xml

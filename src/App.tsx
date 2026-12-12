@@ -1286,6 +1286,9 @@ export default function App() {
                 <span className="mt-4 inline-flex items-center gap-2 bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-md shadow-blue-100">
                   <Upload size={14} /> Select PDF File
                 </span>
+                <span className="mt-3 text-[10px] font-semibold text-gray-400 tracking-wide">
+                  Updated December 2026 • 2026–2027 Edition • 100% Free &amp; Private in Browser
+                </span>
                 <input type="file" accept=".pdf,application/pdf" onChange={handleFileChange} className="hidden" />
               </label>
 

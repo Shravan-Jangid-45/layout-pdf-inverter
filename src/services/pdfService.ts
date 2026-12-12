@@ -178,9 +178,9 @@ export const generatePDF = async (
     const grayGsName = grayGsRef ? sheet.node.newExtGState('GrayGS', grayGsRef) : null;
 
     const isEven = (sheetIdx + 1) % 2 === 0;
-    const marginTop = config.margins.auto ? 0 : (config.margins.top / 25.4) * 72;
-    const marginBottom = config.margins.auto ? 0 : (config.margins.bottom / 25.4) * 72;
     const gap = (config.innerPadding / 25.4) * 72;
+    const marginTop = config.margins.auto ? gap : (config.margins.top / 25.4) * 72;
+    const marginBottom = config.margins.auto ? gap : (config.margins.bottom / 25.4) * 72;
     let marginLeft = config.margins.auto ? gap : (config.margins.left / 25.4) * 72;
     let marginRight = config.margins.auto ? gap : (config.margins.right / 25.4) * 72;
 
@@ -227,11 +227,16 @@ export const generatePDF = async (
     }
 
     let autoSlotW = cellWidth;
+    let autoSlotH = cellHeight;
     let autoGapX = gap;
+    let autoGapY = gap;
     if (config.margins.auto && cellLayouts.length > 0) {
       autoSlotW = Math.max(...cellLayouts.map((c) => c.finalW));
+      autoSlotH = Math.max(...cellLayouts.map((c) => c.finalH));
       const totalFreeW = Math.max(0, sheetWidth - cols * autoSlotW);
+      const totalFreeH = Math.max(0, sheetHeight - rows * autoSlotH);
       autoGapX = totalFreeW / (cols + 1);
+      autoGapY = totalFreeH / (rows + 1);
     }
 
     for (const item of cellLayouts) {
@@ -239,14 +244,17 @@ export const generatePDF = async (
       const col = i % cols;
       const row = Math.floor(i / cols);
 
+      const slotW = config.margins.auto ? autoSlotW : cellWidth;
+      const slotH = config.margins.auto ? autoSlotH : cellHeight;
       const cellX = config.margins.auto
         ? autoGapX + col * (autoSlotW + autoGapX)
         : marginLeft + col * (cellWidth + gap);
-      const slotW = config.margins.auto ? autoSlotW : cellWidth;
-      const cellY = sheetHeight - marginTop - (row + 1) * cellHeight - row * gap;
+      const cellY = config.margins.auto
+        ? sheetHeight - autoGapY - (row + 1) * autoSlotH - row * autoGapY
+        : sheetHeight - marginTop - (row + 1) * cellHeight - row * gap;
 
       const centeredX = cellX + (slotW - finalW) / 2;
-      const centeredY = cellY + (cellHeight - finalH) / 2;
+      const centeredY = cellY + (slotH - finalH) / 2;
 
       let drawX = centeredX;
       let drawY = centeredY;

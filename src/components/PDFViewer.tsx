@@ -88,8 +88,8 @@ const SheetPreview = ({
   }, [isVisible, pdfDoc, sheetIndex, pagesPerSheet, activePages, renderCanvas]);
 
   const isEven = (sheetIndex + 1) % 2 === 0;
-  const mt = config.margins.auto ? 0 : config.margins.top;
-  const mb = config.margins.auto ? 0 : config.margins.bottom;
+  const mt = config.margins.auto ? config.innerPadding : config.margins.top;
+  const mb = config.margins.auto ? config.innerPadding : config.margins.bottom;
   let ml = config.margins.auto ? config.innerPadding : config.margins.left;
   let mr = config.margins.auto ? config.innerPadding : config.margins.right;
   if (!config.margins.auto && config.margins.alternative && isEven) {
@@ -97,19 +97,22 @@ const SheetPreview = ({
     mr = config.margins.left;
   }
 
-  let autoSidePct: number | null = null;
+  let autoLayoutPct: {
+    padXPct: number;
+    padYPct: number;
+    colGapPct: number;
+    rowGapPct: number;
+  } | null = null;
+
   if (config.margins.auto && sourceDimensions) {
-    const mTop = 0;
-    const mBottom = 0;
-    const mLeft = (ml / 25.4) * 72;
-    const mRight = (mr / 25.4) * 72;
     const gapPt = (config.innerPadding / 25.4) * 72;
-    const contentW = Math.max(1, sheetSizePt.w - mLeft - mRight);
-    const contentH = Math.max(1, sheetSizePt.h - mTop - mBottom);
+    const contentW = Math.max(1, sheetSizePt.w - 2 * gapPt);
+    const contentH = Math.max(1, sheetSizePt.h - 2 * gapPt);
     const cellW = Math.max(1, (contentW - (cols - 1) * gapPt) / cols);
     const cellH = Math.max(1, (contentH - (rows - 1) * gapPt) / rows);
 
     let maxFinalW = 0;
+    let maxFinalH = 0;
     const startIdx = sheetIndex * pagesPerSheet;
     for (let i = 0; i < pagesPerSheet; i++) {
       const globalIdx = startIdx + i;
@@ -120,12 +123,22 @@ const SheetPreview = ({
       const occH = isSideways ? sourceDimensions.w : sourceDimensions.h;
       const scale = Math.min(cellW / occW, cellH / occH);
       const finalW = occW * scale;
+      const finalH = occH * scale;
       if (finalW > maxFinalW) maxFinalW = finalW;
+      if (finalH > maxFinalH) maxFinalH = finalH;
     }
-    if (maxFinalW > 0) {
+    if (maxFinalW > 0 && maxFinalH > 0) {
       const totalFreeW = Math.max(0, sheetSizePt.w - cols * maxFinalW);
+      const totalFreeH = Math.max(0, sheetSizePt.h - rows * maxFinalH);
       const equalGapX = totalFreeW / (cols + 1);
-      autoSidePct = (equalGapX / sheetSizePt.w) * 100;
+      const equalGapY = totalFreeH / (rows + 1);
+      autoLayoutPct = {
+        padXPct: (equalGapX / sheetSizePt.w) * 100,
+        // CSS padding-top / padding-bottom % is always relative to element width.
+        padYPct: (equalGapY / sheetSizePt.w) * 100,
+        colGapPct: (equalGapX / Math.max(1, sheetSizePt.w - 2 * equalGapX)) * 100,
+        rowGapPct: (equalGapY / Math.max(1, sheetSizePt.h - 2 * equalGapY)) * 100,
+      };
     }
   }
 
@@ -156,10 +169,10 @@ const SheetPreview = ({
         <div
           className="absolute inset-0 flex flex-col overflow-hidden"
           style={{
-            paddingTop: `${mt}mm`,
-            paddingBottom: `${mb}mm`,
-            paddingLeft: autoSidePct !== null ? `${autoSidePct}%` : `${ml}mm`,
-            paddingRight: autoSidePct !== null ? `${autoSidePct}%` : `${mr}mm`,
+            paddingTop: autoLayoutPct !== null ? `${autoLayoutPct.padYPct}%` : `${mt}mm`,
+            paddingBottom: autoLayoutPct !== null ? `${autoLayoutPct.padYPct}%` : `${mb}mm`,
+            paddingLeft: autoLayoutPct !== null ? `${autoLayoutPct.padXPct}%` : `${ml}mm`,
+            paddingRight: autoLayoutPct !== null ? `${autoLayoutPct.padXPct}%` : `${mr}mm`,
           }}
         >
           <div
@@ -167,8 +180,8 @@ const SheetPreview = ({
             style={{
               gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
               gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
-              columnGap: autoSidePct !== null ? `${autoSidePct}%` : `${config.innerPadding}mm`,
-              rowGap: `${config.innerPadding}mm`,
+              columnGap: autoLayoutPct !== null ? `${autoLayoutPct.colGapPct}%` : `${config.innerPadding}mm`,
+              rowGap: autoLayoutPct !== null ? `${autoLayoutPct.rowGapPct}%` : `${config.innerPadding}mm`,
             }}
           >
             {Array.from({ length: pagesPerSheet }).map((_, cellIdx) => {

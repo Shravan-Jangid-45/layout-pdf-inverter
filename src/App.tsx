@@ -560,13 +560,7 @@ export default function App() {
                     type="number"
                     min={0}
                     disabled={config.margins.auto}
-                    value={
-                      config.margins.auto
-                        ? m === 'left' || m === 'right'
-                          ? config.innerPadding
-                          : 0
-                        : config.margins[m]
-                    }
+                    value={config.margins.auto ? config.innerPadding : config.margins[m]}
                     onChange={(e) => handleMarginChange(m, parseInt(e.target.value, 10))}
                     className="w-full text-center font-bold text-xs outline-none disabled:bg-transparent disabled:text-gray-400"
                   />
@@ -575,7 +569,7 @@ export default function App() {
             </div>
             {config.margins.auto && (
               <p className="text-[10px] font-medium text-blue-600 px-1">
-                Auto Margin active: Manual margins are locked; Left/Right margins balance automatically with Gap.
+                Auto Margin active: Left/Right and Top/Bottom margins + gaps stay balanced equally.
               </p>
             )}
             <div

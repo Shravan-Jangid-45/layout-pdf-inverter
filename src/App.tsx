@@ -1206,6 +1206,7 @@ export default function App() {
           <div className="flex flex-col shrink-0">
             <h1 className="text-2xl font-bold text-blue-600 italic tracking-tighter leading-none uppercase">
               LAYOUT
+              <span className="sr-only"> — Invert PDF Online &amp; Layout PDF Inverter</span>
             </h1>
             <div className="h-1.5 w-8 bg-blue-600 rounded-full mt-1.5" />
           </div>
@@ -1271,17 +1272,62 @@ export default function App() {
               <PDFViewer pdfUrl={fileUrl!} config={config} pagesConfig={pages} />
             </div>
           ) : (
-            <label className="h-full min-h-[300px] flex flex-col items-center justify-center text-gray-400 cursor-pointer border-2 border-dashed border-gray-200 rounded-3xl bg-white/50 hover:bg-white/80 transition p-8 text-center">
-              <HardDrive size={68} strokeWidth={1} className="mb-4 text-blue-500/50" />
-              <h2 className="font-bold text-sm tracking-[0.18em] uppercase text-gray-600">
-                Layout PDF Inverter — Upload or Drop PDF
-              </h2>
-              <span className="text-[11px] text-gray-400 mt-2 max-w-md">
-                Invert PDF colors (Negative Mode), convert to vector Mono grayscale, arrange 1–8 N-Up layouts, balance
-                Auto Margins, and filter pages privately in your browser.
-              </span>
-              <input type="file" accept=".pdf,application/pdf" onChange={handleFileChange} className="hidden" />
-            </label>
+            <div className="max-w-3xl mx-auto flex flex-col gap-6 pb-24 lg:pb-6">
+              <label className="min-h-[260px] flex flex-col items-center justify-center text-gray-400 cursor-pointer border-2 border-dashed border-gray-200 rounded-3xl bg-white/70 hover:bg-white transition p-8 text-center shadow-sm">
+                <HardDrive size={60} strokeWidth={1.25} className="mb-4 text-blue-500/60" />
+                <h2 className="font-bold text-sm sm:text-base tracking-[0.12em] uppercase text-gray-700">
+                  Invert PDF Online — Layout PDF Inverter
+                </h2>
+                <p className="text-xs text-gray-500 mt-2 max-w-lg leading-relaxed">
+                  Upload or drop a PDF to invert PDF colors (Negative / Dark Mode), convert to crisp vector Mono
+                  grayscale, arrange 1–8 N-Up layouts, balance Auto Margins, and filter pages 100% locally in your
+                  browser.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-2 bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-md shadow-blue-100">
+                  <Upload size={14} /> Select PDF File
+                </span>
+                <input type="file" accept=".pdf,application/pdf" onChange={handleFileChange} className="hidden" />
+              </label>
+
+              <section aria-label="PDF Inverter and Layout Features" className="grid sm:grid-cols-2 gap-3">
+                <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+                  <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wide">
+                    Invert PDF Colors (Negative Mode)
+                  </h3>
+                  <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">
+                    Instantly invert PDF pages from white background to dark mode for night reading or reverse-color
+                    printing without losing vector clarity.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+                  <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wide">
+                    Vector Mono Grayscale &amp; Rotate
+                  </h3>
+                  <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">
+                    Convert colored PDFs to sharp black-and-white Mono grayscale in milliseconds and rotate all pages by
+                    90°, 180°, or 270°.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+                  <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wide">
+                    N-Up Grid (1–8) &amp; Auto Margin
+                  </h3>
+                  <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">
+                    Combine 1, 2, 3, 4, 6, or 8 pages per sheet on A4, Letter, Legal, or Original size with balanced
+                    Top/Bottom and Left/Right Auto Margins.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+                  <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wide">
+                    Live Keep/Remove Pages &amp; Tags
+                  </h3>
+                  <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">
+                    Keep only selected pages or remove unwanted pages live, and add page-numbered headers, footers, and
+                    custom annotations.
+                  </p>
+                </div>
+              </section>
+            </div>
           )}
         </main>
 

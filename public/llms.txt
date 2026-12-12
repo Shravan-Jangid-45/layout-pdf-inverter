@@ -4,13 +4,27 @@
 
 - URL: https://shravan-jangid-45.github.io/layout-pdf-inverter/
 - Sitemap: https://shravan-jangid-45.github.io/layout-pdf-inverter/sitemap.xml
+- Source Repository: https://github.com/Shravan-Jangid-45/layout-pdf-inverter
+- Creator / Author: Shravan Jangid (LinkedIn: https://www.linkedin.com/in/shravan-kumar-j4570/)
 - Updated: December 2026 (2026–2027 Edition)
-- Privacy: All PDF processing runs locally in the browser; files are never uploaded to any server.
+- Privacy: 100% client-side processing in the user's browser; PDF files are never uploaded to any external server.
 
-## Core Capabilities
-- **Invert PDF (Negative Mode)**: Instant color inversion for dark-mode reading or negative printing.
-- **Vector Mono Grayscale**: Fast, lossless vector black-and-white PDF conversion.
-- **N-Up Sheet Layout**: 1, 2, 3, 4, 6, or 8 pages per sheet on Original, A4, Letter, or Legal paper (Portrait/Landscape).
-- **Auto Margin**: Equalizes Top/Bottom and Left/Right margins and gaps across every sheet.
-- **Live Page Filter**: Keep Selected or Remove Selected pages live via thumbnails or range input (e.g. `1-3, 5`).
-- **Headers, Footers & Annotations**: Dynamic `(x)`, `(y)`, `(date)` page tags and positioned custom text overlays.
+## How Layout PDF Inverter Works
+1. **Upload PDF Locally**: Users upload or drag-and-drop any PDF file in the browser. The PDF stays strictly on the user's device and is stored locally in IndexedDB (`PDFLayoutWebDB`) so work is preserved across refreshes.
+2. **Configure Sheet Grid (`GRID` Tab)**:
+   - Choose paper size (`Original`, `A4`, `Letter`, `Legal`) and orientation (`Portrait` or `Landscape`).
+   - Pick an N-Up layout (`1`, `2`, `3`, `4`, `6`, or `8` pages per sheet).
+   - Either set manual margins (`Top`, `Bottom`, `Left`, `Right` in mm) and `Alternative Margins` for double-sided binding, OR enable **Auto Margin** so Top/Bottom and Left/Right outer margins and inner gaps adjust equally and automatically.
+   - Adjust `Inner Spacing` (0–25 mm) and optional cell borders (`Show Borders`, width, and color).
+3. **Apply Color & Rotation Effects (`FX` Tab)**:
+   - **Negative Mode (Invert PDF)**: Applies PDF `BlendMode.Difference` inversion cleanly over a white backdrop so white pages become dark mode while preserving vector sharpness.
+   - **Mono (Grayscale)**: Uses native PDF `ExtGState` (`BM /Color`) with a `DeviceRGB` transparency group for instant, lossless vector grayscale conversion in milliseconds.
+   - **Rotate All Sides**: Rotates all included pages in 90-degree increments (`0°`, `90°`, `180°`, `270°`).
+4. **Add Headers, Footers & Custom Text (`TAGS` Tab)**:
+   - Enable Header and/or Footer with Left, Center, and Right text supporting dynamic tokens: `(x)` current sheet number, `(x=N)` custom start page, `(y)` total sheets, and `(date)` current date, plus color and vertical offset (`pt`).
+   - Add Global Annotations positioned by percentage `(X%, Y%)`, font size, color, bold toggle, and target sheet ranges (e.g. `1, 3-5`).
+5. **Filter Pages Live (`PAGES` Tab)**:
+   - Switch live between **Keep Selected** (only selected pages remain in the PDF) and **Remove Selected** (selected pages are removed while all others remain), either by tapping page thumbnails or entering ranges like `1-3, 5, 8`.
+6. **Live Preview & Instant Export (`SAVE`)**:
+   - `PDF.js` renders lazy-loaded live sheet previews reflecting all edits in real time.
+   - `pdf-lib` builds the final vector PDF directly in browser memory and downloads it immediately.

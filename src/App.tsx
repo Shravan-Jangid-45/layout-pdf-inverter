@@ -1330,6 +1330,19 @@ export default function App() {
                   </p>
                 </div>
               </section>
+
+              <footer className="text-center text-[11px] text-gray-400 pt-1">
+                Built by{' '}
+                <a
+                  href="https://www.linkedin.com/in/shravan-kumar-j4570/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blue-600 hover:underline"
+                >
+                  Shravan Jangid
+                </a>{' '}
+                • Runs 100% locally in your browser (PDF.js + pdf-lib)
+              </footer>
             </div>
           )}
         </main>

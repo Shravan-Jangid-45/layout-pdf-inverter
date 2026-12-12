@@ -1331,6 +1331,59 @@ export default function App() {
                 </div>
               </section>
 
+              <section
+                aria-label="How Layout PDF Inverter Works"
+                className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-2"
+              >
+                <h2 className="text-xs font-bold text-gray-800 uppercase tracking-wide">
+                  How to Invert PDF Colors &amp; Arrange N-Up Sheets
+                </h2>
+                <ol className="list-decimal list-inside text-[11px] text-gray-500 space-y-1 leading-relaxed">
+                  <li>Upload or drop any PDF file directly into your browser (files never leave your device).</li>
+                  <li>
+                    Open the <strong>FX</strong> tab to enable <strong>Negative Mode</strong> (Invert PDF) or{' '}
+                    <strong>Mono</strong> vector grayscale, or rotate pages.
+                  </li>
+                  <li>
+                    Open the <strong>GRID</strong> tab to pick 1–8 pages per sheet, set paper size, and enable{' '}
+                    <strong>Auto Margin</strong>.
+                  </li>
+                  <li>
+                    Use <strong>TAGS</strong> for headers/footers and <strong>PAGES</strong> to keep or remove pages
+                    live, then click <strong>SAVE</strong> to download.
+                  </li>
+                </ol>
+              </section>
+
+              <section
+                aria-label="Frequently Asked Questions"
+                className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm space-y-3"
+              >
+                <h2 className="text-xs font-bold text-gray-800 uppercase tracking-wide">Frequently Asked Questions</h2>
+                <div>
+                  <h3 className="text-[11px] font-bold text-gray-700">How do I invert PDF colors online for free?</h3>
+                  <p className="text-[11px] text-gray-500 leading-relaxed">
+                    Upload your PDF, open the FX tab, turn on Negative Mode to invert all colors live, and click SAVE to
+                    download.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-[11px] font-bold text-gray-700">
+                    Can I convert a PDF to Mono grayscale without losing sharpness?
+                  </h3>
+                  <p className="text-[11px] text-gray-500 leading-relaxed">
+                    Yes. Selecting MONO converts the PDF using native vector PDF grayscale for crisp text and fast
+                    export.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-[11px] font-bold text-gray-700">Are my PDF files uploaded to any server?</h3>
+                  <p className="text-[11px] text-gray-500 leading-relaxed">
+                    No. Everything runs 100% locally inside your browser using PDF.js and pdf-lib.
+                  </p>
+                </div>
+              </section>
+
               <footer className="text-center text-[11px] text-gray-400 pt-1">
                 Built by{' '}
                 <a
